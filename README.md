@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="Hexxybuddy" width="160" height="160">
+</p>
+
 # Hexxybuddy 1.1.0
 
 CCBSMP 二周目 · Minecraft 1.21.1 / NeoForge 21.1.265 / JDK 21。依赖 Hex Casting pre68、HexBundle 0.20.1 中的 MoreIotas、Buddycards 5.2.2、Buddy Battles 1.21.1-0.1.0。
