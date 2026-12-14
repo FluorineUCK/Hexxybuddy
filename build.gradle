@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+}
+
+group = 'net.fluorineuck'
+version = '1.1.0'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+// Compile against the pack's exact server and mod binaries, never bundle them.
+def pack = file(providers.gradleProperty('ccbsmpRoot')
+    .orElse(providers.environmentVariable('CCBSMP_ROOT'))
+    .getOrElse('D:/CCBSMP'))
+def libs = new File(pack, 'outputs/auth-integration-v1/local-server/libraries')
+def mods = new File(pack, 'run/versions/CCBSMP Test/mods')
+def singleJar = { File dir, String pattern ->
+    def found = fileTree(dir) { include pattern }.files
+    if (found.size() != 1) {
+        throw new GradleException("Expected one ${pattern} under ${dir}, found ${found.size()}; check -PccbsmpRoot")
+    }
+    found.first()
+}
+
+dependencies {
+    compileOnly files(
+        singleJar(libs, '**/server-1.21.1-20240808.144430-srg.jar'),
+        singleJar(libs, '**/neoforge-21.1.265-universal.jar'),
+        singleJar(mods, 'hexcasting-neoforge-1.21.1-0.12.0-devel-pre-68.jar'),
+        singleJar(mods, 'hexbundle-0.20.1-dev+1.21.1-pre68.jar'),
+        singleJar(mods, 'buddybattles-1.21.1-0.1.0.jar'),
+        singleJar(mods, '*buddycards-1.21.1-5.2.2.jar')
+    )
+    compileOnly fileTree(libs) {
+        include '**/mergetool-*-api.jar', '**/loader-*.jar', '**/bus-*.jar', '**/datafixerupper-*.jar',
+                '**/brigadier-*.jar', '**/netty-*.jar', '**/guava-*.jar',
+                '**/fastutil-*.jar', '**/slf4j-api-*.jar', '**/joml-*.jar'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+
+def modVersion = project.version.toString()
+processResources {
+    inputs.property('version', modVersion)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(version: modVersion)
+    }
+}
+
+// Keep the editable pixel art at its native resolution. Only scale the packaged logo.
+def logoSource = layout.projectDirectory.file('src/main/resources/assets/hexxybuddy/logo.png')
+def logoSize = 512
+processResources {
+    inputs.property('logoSize', logoSize)
+    doLast {
+        def src = javax.imageio.ImageIO.read(logoSource.asFile)
+        if (src.width != src.height || logoSize % src.width != 0) {
+            throw new GradleException("Expected square pixel art with a size that divides ${logoSize}")
+        }
+        int scale = logoSize.intdiv(src.width)
+        def icon = new java.awt.image.BufferedImage(logoSize, logoSize, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        int[] row = new int[logoSize]
+        for (int y = 0; y < src.height; y++) {
+            for (int x = 0; x < src.width; x++) {
+                java.util.Arrays.fill(row, x * scale, (x + 1) * scale, src.getRGB(x, y))
+            }
+            for (int i = 0; i < scale; i++) {
+                icon.setRGB(0, y * scale + i, logoSize, 1, row, 0, logoSize)
+            }
+        }
+        javax.imageio.ImageIO.write(icon, 'png', new File(destinationDir, 'assets/hexxybuddy/logo.png'))
+    }
+}

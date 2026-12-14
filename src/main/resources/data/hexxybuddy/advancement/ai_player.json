@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:comparator"
+    },
+    "title": {
+      "translate": "advancement.hexxybuddy.ai_player"
+    },
+    "description": {
+      "translate": "advancement.hexxybuddy.ai_player.desc"
+    },
+    "frame": "goal",
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "hexxybuddy:ai_mob"
+}

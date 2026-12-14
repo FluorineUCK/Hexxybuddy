@@ -1,0 +1,38 @@
+{
+  "category": "hexcasting:patterns",
+  "icon": "minecraft:paper",
+  "advancement": "hexcasting:root",
+  "sortnum": 12,
+  "read_by_default": true,
+  "name": "hexxybuddy.entry.cards",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "hexxybuddy.page.cards.0"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexxybuddy:orders",
+      "anchor": "hexxybuddy:orders",
+      "input": "entity",
+      "output": "list | null",
+      "text": "hexxybuddy.page.orders"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexxybuddy:card_info",
+      "anchor": "hexxybuddy:card_info",
+      "input": "item stack",
+      "output": "list | null",
+      "text": "hexxybuddy.page.card_info"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexxybuddy:matches",
+      "anchor": "hexxybuddy:matches",
+      "input": "item, item",
+      "output": "bool",
+      "text": "hexxybuddy.page.matches"
+    }
+  ]
+}

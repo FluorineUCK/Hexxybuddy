@@ -1,0 +1,34 @@
+{
+  "category": "hexcasting:patterns/great_spells",
+  "icon": "buddybattles:deckbox",
+  "advancement": "hexcasting:root",
+  "sortnum": 12,
+  "read_by_default": true,
+  "name": "hexxybuddy.entry.duels",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "hexxybuddy.page.duels.0"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexxybuddy.page.duels.1"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexxybuddy:challenge",
+      "anchor": "hexxybuddy:challenge",
+      "input": "entity, item, entity",
+      "output": "bool",
+      "text": "hexxybuddy.page.challenge"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexxybuddy:accept_challenge",
+      "anchor": "hexxybuddy:accept_challenge",
+      "input": "entity, item, entity",
+      "output": "bool",
+      "text": "hexxybuddy.page.accept_challenge"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "buddybattles:deckbox"
+    },
+    "title": {
+      "translate": "advancement.hexxybuddy.ai_mob"
+    },
+    "description": {
+      "translate": "advancement.hexxybuddy.ai_mob.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

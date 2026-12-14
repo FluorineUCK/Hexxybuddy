@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:dead_bush"
+    },
+    "title": {
+      "translate": "advancement.hexxybuddy.ai_loss"
+    },
+    "description": {
+      "translate": "advancement.hexxybuddy.ai_loss.desc"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "hexxybuddy:ai_player"
+}
