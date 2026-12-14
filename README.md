@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="Hexxybuddy" width="160" height="160">
 </p>
 
-# Hexxybuddy 1.1.0
+# Hexxybuddy 1.1.1
 
 CCBSMP 二周目 · Minecraft 1.21.1 / NeoForge 21.1.265 / JDK 21。依赖 Hex Casting pre68、HexBundle 0.20.1 中的 MoreIotas、Buddycards 5.2.2、Buddy Battles 1.21.1-0.1.0。
 
@@ -10,7 +10,7 @@ CCBSMP 二周目 · Minecraft 1.21.1 / NeoForge 21.1.265 / JDK 21。依赖 Hex C
 
 ## 安装与构建
 
-- 双端用同一份 `build/libs/hexxybuddy-1.1.0.jar` 替换旧版，不要安装 sources 或测试包。
+- 双端用同一份 `build/libs/hexxybuddy-1.1.1.jar` 替换旧版，不要安装 sources 或测试包。
 - 本仓库只发布 Hexxybuddy 本体。使用原生 Buddy Battles 不需要 Hotai 或整合包对战脚本。
 - 在项目目录执行 `.\gradlew.bat --offline build`（需已缓存 Wrapper）。Java 插件本地 compileOnly 构建，从 D:/CCBSMP 下的 run/versions/CCBSMP Test/mods 和 outputs/auth-integration-v1/local-server/libraries 读取依赖。可用 -PccbsmpRoot=... 或 CCBSMP_ROOT 修改根目录。无自动部署。
 - 模组入口为 `Hexxybuddy`，法术注册在 `registry/HexxybuddyActions`，实现在 `casting/actions`。本仓库不分发游戏或依赖模组，请自行准备上述依赖目录。
@@ -25,7 +25,9 @@ CCBSMP 二周目 · Minecraft 1.21.1 / NeoForge 21.1.265 / JDK 21。依赖 Hex C
 |挑战者之策略|challenge|卓越|代理、牌盒栈、对手 → 布尔|
 |应战者之策略|accept_challenge|卓越|代理、牌盒栈、挑战者 → 布尔|
 
-卓越法术需启迪，图案随世界变化，原生远古卷轴池可选中。每次有效施法消耗一份紫水晶粉；预检失败返回假，不消耗。栈类型错误或超出 Hex 范围按原生事故处理。施法需能解析到在线玩家；代理和对手均须在原生交互距离及施法范围内，且位置允许操作。不能代理别的玩家。
+卓越法术需启迪，图案随世界变化，原生远古卷轴池可选中。每次有效施法消耗 100 份紫水晶粉；预检失败返回假，不消耗。栈类型错误或超出 Hex 范围按原生事故处理。施法需能解析到在线玩家；代理和对手均须在原生交互距离及施法范围内，且位置允许操作。不能代理别的玩家。
+
+**从 1.1.0 升级：** 两个卓越法术的图案已更换。挑战者之策略为亮牌（44 段），应战者之策略为扣牌（41 段）。请按当前世界的笔顺重新绘制，替换已保存的旧图案。其余三个法术不变。
 
 ## 使用
 

@@ -54,6 +54,6 @@ abstract class DuelSpell implements SpellAction {
                     image.getParenthesized(), image.getEscapeNext(), image.getSimulateNext(),
                     image.getOpsConsumed(), image.getComponents());
             }
-        }, operation == null ? 0 : MediaConstants.DUST_UNIT, List.of(), 1);
+        }, operation == null ? 0 : 100L * MediaConstants.DUST_UNIT, List.of(), 1);
     }
 }

@@ -25,9 +25,9 @@ public final class HexxybuddyActions {
         actions.register("card_info", () -> new ActionRegistryEntry(
             HexPattern.fromAngleString("wqweewqww", HexDir.EAST), new OpCardInfo()));
         actions.register("challenge", () -> new ActionRegistryEntry(
-            HexPattern.fromAngleString("wwqweewqwweewe", HexDir.EAST), new OpChallenge()));
+            HexPattern.fromAngleString("wqwwwewwdwwwwewwdqwqdwwewwwwdwwewwdeeeeeqqw", HexDir.SOUTH_WEST), new OpChallenge()));
         actions.register("accept_challenge", () -> new ActionRegistryEntry(
-            HexPattern.fromAngleString("wwewqqwewwqqwq", HexDir.EAST), new OpAcceptChallenge()));
+            HexPattern.fromAngleString("wwwwewqawwwwqwwawwwqawwawwaweqwedwwwweww", HexDir.SOUTH_EAST), new OpAcceptChallenge()));
         actions.register(bus);
     }
 

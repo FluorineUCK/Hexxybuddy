@@ -21,6 +21,6 @@
   "hexxybuddy.entry.duels": "代我出牌",
   "hexxybuddy.page.duels.0": "打牌早已不是我所感兴趣的活动，它的变化多端但仍然相较于那庞大的咒术世界太过有限。但有些烦人的家伙却一直找上我……我想是时候来创造一个咒术了。$(br2)我本想创造一道替我出牌的$(hex)咒术/$。写到一半，忽然想到，既然出牌用不着我，坐在桌前的又何必是我呢？$(br2)所以我让一只鸡去和村里的图书管理员打了一局。不出我所料，连鸡都能打赢这帮只知道收集绿宝石的家伙。$(br2)次日，附魔书涨了价。我道是他输不起，便换了只笨些的鸡。$(br2)这下鸡可算输了，但这奸商又涨了价。",
   "hexxybuddy.page.duels.1": "我在$(l:items/scroll)$(item)远古卷轴/$上找到了这两道$(thing)卓越法术/$。$(br2)第一个实体是替我出牌的生物，也可以是我自己。别的玩家可不成。接着是$(item)卡组盒/$的$(l:casting/item_iotas)$(thing)物品组/$，最后才是对手。双方都得在我伸手可及之处。$(br2)我把盒子丢在地上，对它施放一次$(l:patterns/scrying/item#hexpose:get_stack)$(action)物品之纯化/$，所得的 iota 就够我打上许多局了。",
-  "hexxybuddy.page.challenge": "向成年村民、成年猪灵、末影灵或玩家挑战。若已开局或已向玩家发出邀请，返回 True，否则返回 False。消耗 1 个$(l:items/amethyst)$(item)紫水晶粉/$。",
-  "hexxybuddy.page.accept_challenge": "接受所给实体向我发出的挑战。若对方也请了人代打，我得指明代打的那位。应战成功返回 True，否则返回 False。消耗 1 个$(l:items/amethyst)$(item)紫水晶粉/$。"
+  "hexxybuddy.page.challenge": "向成年村民、成年猪灵、末影灵或玩家挑战。若已开局或已向玩家发出邀请，返回 True，否则返回 False。消耗 100 个$(l:items/amethyst)$(item)紫水晶粉/$。",
+  "hexxybuddy.page.accept_challenge": "接受所给实体向我发出的挑战。若对方也请了人代打，我得指明代打的那位。应战成功返回 True，否则返回 False。消耗 100 个$(l:items/amethyst)$(item)紫水晶粉/$。"
 }
